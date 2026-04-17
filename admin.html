@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="icon" onclick="toggleMenu()">☰</div>
+<div class="logo">MyStore</div>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+<a href="index.html">🏠 Home</a>
+<a href="index.html">🛍️ Products</a>
+<a href="contact.html">📞 Contact</a>
+<a href="admin.html">🔐 Admin</a>
+</div>
+
+<!-- CONTENT -->
+<div style="padding-top:90px; padding-left:20px; padding-right:20px;">
+
+<h2>🔐 Admin Login</h2>
+
+<div id="loginBox">
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel" style="display:none">
+
+<h2>➕ Add Product</h2>
+
+<input id="name" placeholder="Product Name">
+<input id="price" placeholder="Price">
+<input type="file" id="imgFile" accept="image/*">
+
+<button onclick="addProduct()">Add Product</button>
+
+<h2>📦 Products</h2>
+<div id="list"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

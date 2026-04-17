@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - MyStore</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔥 FIX: hide cart in contact page -->
+<style>
+.cart-icon,
+#cart{
+display:none !important;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<div class="icon" onclick="toggleMenu()">☰</div>
+
+<div class="logo">MyStore</div>
+
+<div class="cart-icon" onclick="toggleCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+
+</div>
+
+<!-- MENU -->
+<div id="menu">
+<a href="index.html">🏠 Home</a>
+<a href="index.html">🛍️ Products</a>
+<a href="contact.html">📞 Contact</a>
+<a href="admin.html">🔐 Admin</a>
+</div>
+
+<!-- CONTACT -->
+<div style="padding-top:100px; padding:20px;">
+
+<h2>📞 Contact Us</h2>
+
+<div class="card" style="max-width:500px; margin:auto; text-align:left;">
+
+<p>📍 Algeria</p>
+<p>📧 support@mystore.com</p>
+
+<br>
+
+<h3>Send Message</h3>
+
+<input id="name" type="text" placeholder="Your Name">
+<input id="email" type="email" placeholder="Your Email">
+
+<textarea id="message" placeholder="Your Message" style="height:120px;"></textarea>
+
+<button onclick="sendContact()">Send Message</button>
+
+<br><br>
+
+<a href="https://t.me/mystore_orderbot" target="_blank" style="color:#38bdf8;">
+💬 Open Telegram Support
+</a>
+
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function sendContact(){
+
+let name = document.getElementById("name")?.value || "";
+let email = document.getElementById("email")?.value || "";
+let message = document.getElementById("message")?.value || "";
+
+if(!name || !email || !message){
+alert("Fill all fields");
+return;
+}
+
+let token = "8715803026:AAH_YPXimd8PZB-WE6FdC21XsDcq0ZayZbc";
+let chat_id = "6181852739";
+
+let text = `📩 New Contact Message
+
+👤 Name: ${name}
+📧 Email: ${email}
+
+💬 Message:
+${message}`;
+
+fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+method: "POST",
+headers: {"Content-Type": "application/json"},
+body: JSON.stringify({
+chat_id: chat_id,
+text: text
+})
+});
+
+alert("Message sent ✅");
+
+// clear inputs
+document.getElementById("name").value = "";
+document.getElementById("email").value = "";
+document.getElementById("message").value = "";
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

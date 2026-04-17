@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Store</title>
+
+<!-- ربط CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="icon" onclick="toggleMenu()">☰</div>
+<div class="logo">MyStore</div>
+
+<div class="icon cart-icon" onclick="toggleCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+<a href="index.html">🏠 Home</a>
+<a href="index.html">🛍️ Products</a>
+<a href="contact.html">📞 Contact</a>
+<a href="admin.html">🔐 Admin</a>
+</div>
+
+<!-- CART -->
+<div id="cart">
+<h3>Cart</h3>
+<div id="list"></div>
+<h3 id="total">0$</h3>
+<button onclick="window.location.href='order.html'">Checkout</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products"></div>
+
+<!-- ربط JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+</html>

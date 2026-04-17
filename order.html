@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Page</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Small extra styling for inputs -->
+<style>
+.input-box{
+display:flex;
+align-items:center;
+background:#020617;
+border:1px solid #1e293b;
+border-radius:6px;
+padding:10px;
+margin:6px 0;
+}
+
+.input-box span{
+color:#94a3b8;
+margin-right:6px;
+}
+
+.input-box input{
+flex:1;
+border:none;
+outline:none;
+background:transparent;
+color:white;
+}
+
+input[type="email"]{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:6px;
+border:1px solid #1e293b;
+background:#020617;
+color:white;
+outline:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="icon" onclick="toggleMenu()">☰</div>
+<div class="logo">MyStore</div>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+<a href="index.html">🏠 Home</a>
+<a href="index.html">🛍️ Products</a>
+<a href="contact.html">📞 Contact</a>
+<a href="admin.html">🔐 Admin</a>
+</div>
+
+<!-- ORDER FORM -->
+<div style="padding:100px 20px; max-width:500px; margin:auto;">
+
+<h2>🛒 Confirm Order</h2>
+
+<!-- Telegram input with fixed @ -->
+<div class="input-box">
+<span>@</span>
+<input id="tg" type="text" placeholder="username Telegram">
+</div>
+
+<!-- Email input -->
+<input type="email" id="email" placeholder="Email" required>
+
+<h3>Cart Summary</h3>
+<div id="cartPreview"></div>
+
+<button onclick="sendOrder()">Place Order</button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Cart preview
+function loadCartPreview(){
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+let box = document.getElementById("cartPreview");
+
+if(cart.length === 0){
+box.innerHTML = "<p>Cart is empty</p>";
+return;
+}
+
+let html = "";
+let total = 0;
+
+cart.forEach(p=>{
+let sum = p.price * p.qty;
+total += sum;
+html += `<p>${p.name} x${p.qty} = ${sum}$</p>`;
+});
+
+html += `<h3>Total: ${total}$</h3>`;
+box.innerHTML = html;
+}
+
+loadCartPreview();
+</script>
+
+</body>
+</html>

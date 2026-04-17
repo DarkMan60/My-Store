@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Success</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.success-box{
+max-width:500px;
+margin:120px auto;
+text-align:center;
+background:#020617;
+padding:30px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(56,189,248,0.3);
+}
+
+.success-box h1{
+color:#38bdf8;
+}
+
+button{
+margin:8px 0;
+width:100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="success-box">
+
+<h1>✅ Order Confirmed</h1>
+
+<p>Thank you for your order</p>
+
+<p>🆔 Order ID:</p>
+<h3 id="orderId"></h3>
+
+<button onclick="copyId()">📋 Copy Order ID</button>
+<p>send Your ID Order in >>></p>
+<button onclick="goTelegram()">💬 Go to Telegram Bot</button>
+
+</div>
+
+<script>
+let id = localStorage.getItem("lastOrderId");
+document.getElementById("orderId").innerText = id || "N/A";
+
+// نسخ ID
+function copyId(){
+navigator.clipboard.writeText(id);
+alert("Order ID copied ✅");
+}
+
+// فتح تيليغرام
+function goTelegram(){
+window.location.href = "http://t.me/mystore_orderbot";
+}
+let orderId = localStorage.getItem("lastOrderId");
+
+document.getElementById("orderId").innerText = orderId;
+</script>
+</body>
+</html>
